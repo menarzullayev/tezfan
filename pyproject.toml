@@ -72,3 +72,26 @@ pythonpath = [".", "src", "tests"]
 [tool.coverage.run]
 source = ["src"]
 branch = true
+
+# Layer rules, checked by `lint-imports` (CI input `import-linter`).
+[tool.importlinter]
+root_package = "tezfan"
+
+[[tool.importlinter.contracts]]
+name = "modules do not import presentation or runtime"
+type = "forbidden"
+source_modules = [
+    "tezfan.modules",
+]
+forbidden_modules = [
+    "tezfan.presentation",
+    "tezfan.runtime",
+]
+
+[tool.deptry]
+known_first_party = ["tezfan"]
+
+[tool.deptry.per_rule_ignores]
+DEP001 = [
+    "tgsolver",  # shortcut: sibling checkout added to sys.path by the publishing scripts, declare it once tg-solver is a package
+]
