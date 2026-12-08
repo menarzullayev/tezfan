@@ -1,0 +1,63 @@
+[project]
+name = "tezfan"
+version = "0.1.0"
+description = "TezFan build tooling: banners and sample documents rendered from HTML"
+requires-python = ">=3.14,<3.15"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "diff-cover==12.0.0",
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "tezfan"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "S", "ASYNC", "RUF", "PT", "T20",
+    "DTZ", "TID",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+# shortcut: build.py is the legacy render script, moved to src/ with the L3 layout in PR2 where
+# these codes are fixed: long HTML lines, browser subprocess, progress prints, asserts, lambdas.
+"build.py" = [
+    "E501", "E402", "E731", "S101", "S603", "S607", "S108", "RUF001", "RUF003", "RUF005", "T201",
+    "C408", "PT018", "B905",
+]
+
+# shortcut: legacy scripts outside src/ (slides, publishing helpers), fixed when moved in PR2.
+"publish.py" = ["E501", "E402", "B905", "E731", "T201", "RUF001", "RUF003", "S101", "S603", "S607", "S108", "RUF005", "C408", "PT018"]
+"publish_album.py" = ["E501", "E402", "B905", "E731", "T201", "RUF001", "RUF003", "S101", "S603", "S607", "S108", "RUF005", "C408", "PT018"]
+"publish_banners.py" = ["E501", "E402", "B905", "E731", "T201", "RUF001", "RUF003", "S101", "S603", "S607", "S108", "RUF005", "C408", "PT018"]
+"publish_slides.py" = ["E501", "E402", "B905", "E731", "T201", "RUF001", "RUF003", "S101", "S603", "S607", "S108", "RUF005", "C408", "PT018"]
+"slides.py" = ["E501", "E402", "B905", "E731", "T201", "RUF001", "RUF003", "S101", "S603", "S607", "S108", "RUF005", "C408", "PT018"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --import-mode=importlib --strict-markers"
+testpaths = ["tests"]
+pythonpath = [".", "src", "tests"]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true

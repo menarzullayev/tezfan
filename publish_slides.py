@@ -1,4 +1,5 @@
 """Post the sample deck to @TezFan once, from a folder the Telegram server may read, and confirm it arrived."""
+
 import shutil
 import sys
 import time
@@ -15,9 +16,28 @@ files = [str(shutil.copy(OUT / f"slayd_{i}.png", DST / f"slayd_{i}.png")) for i 
 c = McpClient("telegram-chigwell-menarzullayev")
 recent = c.call("list_messages", {"chat_id": "TezFan", "limit": 30}, timeout=60)["results"]
 assert not any("Slayd namunasi" in (m.get("text") or "") for m in recent), "already posted"
-print(str(c.call("send_album", {"chat_id": "TezFan", "file_paths": files, "caption": CAPTION}, timeout=300))[:120])
+print(
+    str(
+        c.call(
+            "send_album",
+            {"chat_id": "TezFan", "file_paths": files, "caption": CAPTION},
+            timeout=300,
+        )
+    )[:120]
+)
 time.sleep(3)
-ms = sorted(c.call("list_messages", {"chat_id": "TezFan", "limit": 8}, timeout=60)["results"], key=lambda m: m["id"])
+ms = sorted(
+    c.call("list_messages", {"chat_id": "TezFan", "limit": 8}, timeout=60)["results"],
+    key=lambda m: m["id"],
+)
 print([(m["id"], m.get("media"), (m.get("text") or "")[:24]) for m in ms])
-print("pinned:", [m["id"] for m in c.call("get_pinned_messages", {"chat_id": "TezFan"}, timeout=60).get("results", [])] if True else "")
+print(
+    "pinned:",
+    [
+        m["id"]
+        for m in c.call("get_pinned_messages", {"chat_id": "TezFan"}, timeout=60).get("results", [])
+    ]
+    if True
+    else "",
+)
 c.close()
