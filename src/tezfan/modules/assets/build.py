@@ -4,8 +4,11 @@ import html
 import shutil
 import subprocess
 from pathlib import Path
+from typing import Any
 
-ROOT = Path(__file__).resolve().parent
+from tezfan.infrastructure.paths import project_root
+
+ROOT = project_root()
 OUT = ROOT / "out"
 SRC = ROOT / "html"
 OUT.mkdir(exist_ok=True)
@@ -24,7 +27,7 @@ NAVY, NAVY2, GOLD = "#1c2458", "#12163a", "#ffbe2e"
 BASE = "*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI','Segoe UI Emoji',sans-serif}"
 
 
-def shot(name, body, w, h, pdf=False):
+def shot(name: Any, body: Any, w: Any, h: Any, pdf: Any = False) -> None:
     page = SRC / f"{name}.html"
     page.write_text(
         f"<!doctype html><meta charset=utf-8><style>{BASE}@page{{size:{w}px {h}px;margin:0}}</style>{body}",
@@ -53,11 +56,11 @@ def shot(name, body, w, h, pdf=False):
         )
 
 
-def logo(size):
+def logo(size: Any) -> Any:
     return f"<span style='font-weight:800;font-size:{size}px;letter-spacing:-1px'><span style='color:#fff'>Tez</span><span style='color:{GOLD}'>Fan</span></span>"
 
 
-def frame(inner):
+def frame(inner: Any) -> Any:
     return f"""<div style="width:1080px;height:1080px;background:linear-gradient(160deg,{NAVY},{NAVY2});color:#fff;padding:72px;display:flex;flex-direction:column;position:relative;overflow:hidden">
 <div style="position:absolute;right:-140px;top:-140px;width:460px;height:460px;border-radius:50%;background:{GOLD};opacity:.12"></div>
 <div>{logo(64)}</div>{inner}
@@ -65,12 +68,12 @@ def frame(inner):
 <span>🔎 Telegram qidiruvida: <b style="color:{GOLD}">TezFan</b></span></div></div>"""
 
 
-def chip(icon, title, price):
+def chip(icon: Any, title: Any, price: Any) -> Any:
     return f"""<div style="background:rgba(255,255,255,.09);border-radius:22px;padding:26px 34px;display:flex;justify-content:space-between;align-items:center;font-size:38px;margin-bottom:18px">
 <span>{icon} {title}</span><b style="color:{GOLD};white-space:nowrap">{price}</b></div>"""
 
 
-def tick(text):
+def tick(text: Any) -> Any:
     return f"<div style='font-size:40px;margin-bottom:18px'>{text}</div>"
 
 
@@ -101,7 +104,7 @@ shot(
     1080,
 )
 
-PEOPLE = [
+PEOPLE: list[dict[str, Any]] = [
     dict(
         file="rezyume_oddiy_1",
         level="Oddiy",
@@ -292,25 +295,25 @@ e = html.escape
 MARK = "<div style='position:absolute;right:26px;bottom:18px;font-size:13px;color:#9ca3af'>NAMUNA · TezFan · ma'lumotlar to'qima</div>"
 
 
-def jobs(p, c):
+def jobs(p: Any, c: Any) -> Any:
     return "".join(
         f"<div style='margin-bottom:16px'><div style='display:flex;justify-content:space-between'><b style='font-size:17px'>{e(t)}</b><span style='color:#6b7280;font-size:14px'>{e(y)}</span></div><div style='color:{c};font-size:15px;margin-bottom:4px'>{e(o)}</div><ul style='padding-left:18px;font-size:15px;line-height:1.5'>{''.join('<li>' + e(x) + '</li>' for x in b)}</ul></div>"
         for t, o, y, b in p["exp"]
     )
 
 
-def study(p):
+def study(p: Any) -> Any:
     return "".join(
         f"<div style='margin-bottom:10px'><b style='font-size:15px'>{e(t)}</b><div style='font-size:14px;color:#6b7280'>{e(o)}, {e(y)}</div></div>"
         for t, o, y in p["edu"]
     )
 
 
-def head(title, c):
+def head(title: Any, c: Any) -> Any:
     return f"<div style='font-size:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:{c};margin:22px 0 10px'>{title}</div>"
 
 
-def oddiy(p):
+def oddiy(p: Any) -> Any:
     c = p["color"]
     return f"""<div style="width:794px;height:1123px;background:#fff;color:#111;padding:60px;position:relative">
 <div style="font-size:34px;font-weight:700">{e(p["name"])}</div><div style="font-size:18px;color:#444;margin-top:4px">{e(p["role"])}</div>
@@ -320,7 +323,7 @@ def oddiy(p):
 {head("Ko'nikmalar", c)}<div style="font-size:15px">{e(", ".join(p["skills"]))}</div>{head("Tillar", c)}<div style="font-size:15px">{e(", ".join(p["langs"]))}</div>{MARK}</div>"""
 
 
-def yaxshi(p):
+def yaxshi(p: Any) -> Any:
     c = p["color"]
     tags = "".join(
         f"<span style='display:inline-block;background:{c}15;color:{c};border-radius:6px;padding:5px 11px;margin:0 6px 6px 0;font-size:14px'>{e(s)}</span>"
@@ -333,16 +336,17 @@ def yaxshi(p):
 {head("Ish tajribasi", c)}{jobs(p, c)}{head("Ta'lim", c)}{study(p)}{head("Ko'nikmalar", c)}<div>{tags}</div>{head("Tillar", c)}<div style="font-size:15px">{e(" · ".join(p["langs"]))}</div></div>{MARK}</div>"""
 
 
-def pro(p):
+def pro(p: Any) -> Any:
     c = p["color"]
     ini = "".join(w[0] for w in p["name"].split()[:2])
     bars = "".join(
         f"<div style='margin-bottom:9px;font-size:14px'>{e(s)}<div style='height:5px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:4px'><div style='height:5px;width:{92 - i * 7}%;background:{GOLD};border-radius:3px'></div></div></div>"
         for i, s in enumerate(p["skills"])
     )
-    side = lambda t: (
-        f"<div style='font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:{GOLD};margin:28px 0 12px'>{t}</div>"
-    )
+
+    def side(t: str) -> str:
+        return f"<div style='font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:{GOLD};margin:28px 0 12px'>{t}</div>"
+
     return f"""<div style="width:794px;height:1123px;display:flex;background:#fff;color:#111;position:relative">
 <div style="width:262px;background:{c};color:#fff;padding:44px 26px">
 <div style="width:112px;height:112px;border-radius:50%;background:{GOLD};color:{c};font-size:44px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto">{e(ini)}</div>
@@ -352,7 +356,7 @@ def pro(p):
 {head("Profil", c)}<div style="font-size:15px;line-height:1.6">{e(p["about"])}</div>{head("Ish tajribasi", c)}{jobs(p, c)}{head("Ta'lim", c)}{study(p)}</div>{MARK}</div>"""
 
 
-ZOOM = {"Oddiy": 1.3, "Yaxshi": 1.26, "Pro": 1.16}
+ZOOM: dict[str, float] = {"Oddiy": 1.3, "Yaxshi": 1.26, "Pro": 1.16}
 for p in PEOPLE:
     z = ZOOM[p["level"]]
     inner = {"Oddiy": oddiy, "Yaxshi": yaxshi, "Pro": pro}[p["level"]](p)

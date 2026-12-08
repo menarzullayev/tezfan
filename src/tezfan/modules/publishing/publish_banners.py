@@ -5,11 +5,13 @@ import sys
 import time
 from pathlib import Path
 
+from tezfan.infrastructure.paths import project_root
+
 sys.path.insert(0, r"E:\telegram\bots\tg-solver")
-from tgsolver.mcp_client import McpClient
+from tgsolver.mcp_client import McpClient  # type: ignore[import-not-found]  # sibling project, not installed here
 
 CAPTION = "⚡️ Masalangizni yechamiz va tushuntiramiz! Shu kunning o'zida ⏰\n📚 10 000 so'mdan, to'lov ishdan keyin 💳\n👉 Buyurtma: @menarzullayev"
-OUT = Path(__file__).resolve().parent / "out"
+OUT = project_root() / "out"
 DST = Path.home() / ".tg-solver" / "handwrite" / "tezfan"
 DST.mkdir(parents=True, exist_ok=True)
 files = [

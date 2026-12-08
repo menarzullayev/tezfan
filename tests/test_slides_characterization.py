@@ -22,7 +22,8 @@ def _text(data: bytes) -> bytes:
 
 @pytest.fixture
 def rendered(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, list[list[str]]]:
-    shutil.copy(ROOT / "slides.py", tmp_path / "slides.py")
+    monkeypatch.setenv("TEZFAN_ROOT", str(tmp_path))
+    shutil.copy(ROOT / "src/tezfan/modules/assets/slides.py", tmp_path / "slides.py")
     shutil.copytree(ROOT / "html", tmp_path / "html")
     calls: list[list[str]] = []
 
