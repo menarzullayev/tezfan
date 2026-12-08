@@ -17,7 +17,6 @@ jobs:
       complexity-report: true
       license-allowlist: true
       coverage-source: "src"
-      # Tier-A documents arrive with the docs pull request.
-      required-files: false
+      required-files: true
       # No .ftl catalogues until the Fluent pull request.
       fluent-check: false
