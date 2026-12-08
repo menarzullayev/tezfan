@@ -8,3 +8,8 @@ __pycache__/
 !.env.example
 *.session
 *.log
+
+# Only sops-encrypted files are committed from secrets/.
+secrets/*
+!secrets/*.enc.*
+*.agekey
