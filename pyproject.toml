@@ -100,3 +100,8 @@ known_first_party = ["tezfan"]
 DEP001 = [
     "tgsolver",  # shortcut: sibling checkout added to sys.path by the publishing scripts, declare it once tg-solver is a package
 ]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_untyped_calls = false
