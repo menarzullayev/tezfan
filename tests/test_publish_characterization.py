@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from publish_fakes import (
+from tests.publish_fakes import (
     RecordingClient,
     compare_or_record,
     install_fake_client,
