@@ -74,6 +74,9 @@ addopts = "-ra --import-mode=importlib --strict-markers"
 testpaths = ["tests"]
 pythonpath = [".", "src", "tests"]
 
+[tool.tg-standard]
+logging = "tezfan.infrastructure.observability.logging:configure_logging"
+
 [tool.coverage.run]
 source = ["src"]
 branch = true

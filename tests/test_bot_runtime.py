@@ -104,8 +104,19 @@ class FakeBot:
         return object()
 
 
+class FakeObserver:
+    def middleware(self, middleware: object) -> None:
+        return None
+
+    outer_middleware = middleware
+
+
 class FakeDispatcher:
     polled: ClassVar[list[object]] = []
+
+    def __init__(self) -> None:
+        self.update = FakeObserver()
+        self.message = FakeObserver()
 
     def include_router(self, router: object) -> None:
         return None
