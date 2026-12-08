@@ -5,13 +5,13 @@ description = "TezFan build tooling: banners and sample documents rendered from 
 requires-python = ">=3.14,<3.15"
 dependencies = [
     # slides.py assembles the slide images into a PDF and a contact sheet.
-    "pillow==13.0.0",
+    "pillow>=13.0.0,<14",
     # Telegram Bot API framework (tg-template-py pin).
     "aiogram==3.34.0",
     "aiohttp==3.14.5",
     "fluent.runtime==0.4.0",
     "prometheus-client==0.26.0",
-    "sentry-sdk==3.0.1",
+    "sentry-sdk>=3.0.2,<4",
     "structlog==26.1.0",
 ]
 
