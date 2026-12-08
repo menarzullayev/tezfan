@@ -17,6 +17,9 @@ from publish_fakes import (
 )
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
 @pytest.fixture
 def home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     fake_home = tmp_path / "home"
@@ -37,6 +40,6 @@ def test_publish_script_calls_are_stable(
 ) -> None:
     work = sandbox(tmp_path / "work", [script])
     monkeypatch.setenv("TEZFAN_ROOT", str(work))
-    run_script(work / script)
+    run_script(ROOT / "src/tezfan/modules/publishing" / script)
     replace = {str(work): "<SANDBOX>", str(home): "<HOME>"}
     compare_or_record(script.removesuffix(".py"), RecordingClient.calls, replace)

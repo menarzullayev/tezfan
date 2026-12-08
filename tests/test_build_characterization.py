@@ -23,7 +23,6 @@ def _text(data: bytes) -> bytes:
 @pytest.fixture
 def rendered(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, list[list[str]]]:
     monkeypatch.setenv("TEZFAN_ROOT", str(tmp_path))
-    shutil.copy(ROOT / "src/tezfan/modules/assets/build.py", tmp_path / "build.py")
     shutil.copytree(ROOT / "html", tmp_path / "html")
     calls: list[list[str]] = []
 
@@ -34,7 +33,7 @@ def rendered(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, lis
     # build.py picks the first browser that exists; a stand-in path is enough for the fake.
     monkeypatch.setattr("shutil.which", lambda name: "/bin/sh" if name == "chrome" else None)
     monkeypatch.setattr(subprocess, "run", fake_run)
-    runpy.run_path(str(tmp_path / "build.py"), run_name="characterization")
+    runpy.run_path(str(ROOT / "src/tezfan/modules/assets/build.py"), run_name="characterization")
     return tmp_path, calls
 
 
