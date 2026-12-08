@@ -1,0 +1,39 @@
+[
+  {
+    "tool": "list_messages",
+    "args": {
+      "chat_id": "TezFan",
+      "limit": 30
+    }
+  },
+  {
+    "tool": "send_album",
+    "args": {
+      "chat_id": "TezFan",
+      "file_paths": [
+        "<HOME>/.tg-solver/handwrite/tezfan/slayd_1.png",
+        "<HOME>/.tg-solver/handwrite/tezfan/slayd_2.png",
+        "<HOME>/.tg-solver/handwrite/tezfan/slayd_3.png",
+        "<HOME>/.tg-solver/handwrite/tezfan/slayd_4.png",
+        "<HOME>/.tg-solver/handwrite/tezfan/slayd_5.png",
+        "<HOME>/.tg-solver/handwrite/tezfan/slayd_6.png",
+        "<HOME>/.tg-solver/handwrite/tezfan/slayd_7.png",
+        "<HOME>/.tg-solver/handwrite/tezfan/slayd_8.png"
+      ],
+      "caption": "🖥 Slayd namunasi: Kimyoviy reaksiya tezligi! 8 varaq: formula, grafik va masala bilan ✨ Varag'i 1 500 so'mdan 👉 Buyurtma: @menarzullayev"
+    }
+  },
+  {
+    "tool": "list_messages",
+    "args": {
+      "chat_id": "TezFan",
+      "limit": 8
+    }
+  },
+  {
+    "tool": "get_pinned_messages",
+    "args": {
+      "chat_id": "TezFan"
+    }
+  }
+]

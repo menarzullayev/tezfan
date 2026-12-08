@@ -1,0 +1,94 @@
+[
+  {
+    "tool": "list_messages",
+    "args": {
+      "chat_id": "TezFan",
+      "limit": 20
+    }
+  },
+  {
+    "tool": "list_messages",
+    "args": {
+      "chat_id": "TezFan",
+      "limit": 20
+    }
+  },
+  {
+    "tool": "edit_chat_about",
+    "args": {
+      "chat_id": "TezFan",
+      "about": "Masalangizni yechamiz va tushuntiramiz. Deyarli barcha fanlar, slayd va rezyume. AI bilan tez ishlaymiz, javobni alohida tekshiramiz. Buyurtma: @menarzullayev"
+    }
+  },
+  {
+    "tool": "send_message",
+    "args": {
+      "chat_id": "TezFan",
+      "message": "🧪 Namuna: kimyo\n\nMasala: 2,94 t suvsiz sulfat kislota olish uchun tarkibida 50% oltingugurt bo'lgan temir kolchedanidan necha kg kerak? Isrofgarchilik 4%.\n\n1️⃣ Kislota miqdori: 2940 : 98 = 30 kmol\n2️⃣ Har bir S atomidan bitta H₂SO₄ hosil bo'ladi, demak S ham 30 kmol\n3️⃣ Oltingugurt massasi: 30 · 32 = 960 kg\n4️⃣ Kolchedan: 960 : 0,5 = 1920 kg\n5️⃣ Isrof bilan: 1920 : 0,96 = 2000 kg\n\n✅ Tekshirish: 2000 kg kolchedanda 1000 kg S bor, uning 96% i 960 kg.\n\n🎯 Javob: 2000 kg"
+    }
+  },
+  {
+    "tool": "send_message",
+    "args": {
+      "chat_id": "TezFan",
+      "message": "📐 Namuna: matematika\n\nMasala: ∫ x·eˣ dx integralini toping.\n\n1️⃣ Bo'laklab integrallaymiz: u = x, dv = eˣ dx\n2️⃣ Unda du = dx, v = eˣ\n3️⃣ ∫ x·eˣ dx = x·eˣ − ∫ eˣ dx = x·eˣ − eˣ + C\n\n✅ Tekshirish: (x·eˣ − eˣ)′ = eˣ + x·eˣ − eˣ = x·eˣ\n\n🎯 Javob: eˣ(x − 1) + C\n\nHar bir yechim shunday tushuntirish bilan beriladi 🧠"
+    }
+  },
+  {
+    "tool": "send_album",
+    "args": {
+      "chat_id": "TezFan",
+      "file_paths": [
+        "<SANDBOX>/out/rezyume_oddiy_1.png",
+        "<SANDBOX>/out/rezyume_oddiy_2.png",
+        "<SANDBOX>/out/rezyume_yaxshi_1.png",
+        "<SANDBOX>/out/rezyume_yaxshi_2.png",
+        "<SANDBOX>/out/rezyume_pro_1.png",
+        "<SANDBOX>/out/rezyume_pro_2.png"
+      ],
+      "caption": "📄 Rezyume namunalari: Oddiy, Yaxshi va Pro! Ma'lumotlar to'qima. 25 000 so'm atrofida, darajasini tanlang 👀 Buyurtma: @menarzullayev"
+    }
+  },
+  {
+    "tool": "send_message",
+    "args": {
+      "chat_id": "TezFan",
+      "message": "💰 TezFan narxlari\n\n📚 Masala va topshiriq: 10 000 so'mdan\nAniq narx qiyinchilikka qarab kelishiladi 🤝\n\n🖥 Slayd: varag'i 1 500 so'mdan\n10 varaq taxminan 15 000 so'm ✨\n\n📄 Rezyume: 25 000 so'm atrofida\nOddiy, Yaxshi va Pro darajalar, namunalarini ko'rib tanlaysiz 👀\n\n💳 To'lov karta orqali, ish tayyor bo'lgandan keyin!\n\n👉 Shartni yuboring, narxini aytamiz: @menarzullayev"
+    }
+  },
+  {
+    "tool": "send_message",
+    "args": {
+      "chat_id": "TezFan",
+      "message": "📝 Qanday buyurtma beriladi?\n\n1️⃣ @menarzullayev ga shartni yoki rasmni yuboring 📸\n2️⃣ Narxini kelishamiz 🤝\n3️⃣ Ish shu kunning o'zida tayyor bo'ladi ⏰\n4️⃣ Tayyor ishni olasiz ✅\n5️⃣ Keyin karta orqali to'laysiz 💳\n\nRasm aniq bo'lmasa, ishlashdan oldin so'raymiz 😊"
+    }
+  },
+  {
+    "tool": "send_message",
+    "args": {
+      "chat_id": "TezFan",
+      "message": "❓ Ko'p so'raladigan savollar\n\n🤖 Sun'iy intellekt ishlatiladimi?\nHa! AI bilan tez ishlaymiz, javobni alohida tekshiramiz.\n\n🛠 Xato chiqsa-chi?\nBepul tuzatamiz. Tuzata olmasak, pulingizni qaytaramiz.\n\n💳 Qachon to'layman?\nIsh tayyor bo'lgandan keyin.\n\n📚 Qaysi fanlar?\nDeyarli barchasi. Shartni yuboring, ko'rib aytamiz.\n\n🚫 Imtihon yoki diplomni nomimdan topshirasizmi?\nYo'q, bu xizmatni qilmaymiz. Mavzuni tushunishingizga yordam beramiz."
+    }
+  },
+  {
+    "tool": "send_message",
+    "args": {
+      "chat_id": "TezFan",
+      "message": "⚡️ TezFan: topshiriq ko'payib ketdimi? 😅\n\n🧠 Masalangizni yechamiz va tushuntiramiz!\n⏰ Shu kunning o'zida tayyor!\n\n📚 Deyarli barcha fanlardan masala va topshiriq: 10 000 so'mdan\n🖥 Slayd: varag'i 1 500 so'mdan\n📄 Rezyume: 25 000 so'm atrofida, oddiydan Pro gacha\n\n🤖 AI bilan tez ishlaymiz, javobni alohida tekshiramiz!\n💳 To'lov ish tayyor bo'lgandan keyin!\n🛠 Xato chiqsa, bepul tuzatamiz. Tuzata olmasak, pulingizni qaytaramiz!\n\n💻 Bot va saytlar: @BugVector\n\n👉 Buyurtma: @menarzullayev"
+    }
+  },
+  {
+    "tool": "list_messages",
+    "args": {
+      "chat_id": "TezFan",
+      "limit": 30
+    }
+  },
+  {
+    "tool": "pin_message",
+    "args": {
+      "chat_id": "TezFan",
+      "message_id": 7
+    }
+  }
+]
