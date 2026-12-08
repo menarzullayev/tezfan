@@ -22,6 +22,10 @@ dev = [
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "ruff==0.17.6",
+    "pytest-asyncio==1.5.0",
+    "pytest-timeout==2.4.0",
+    "pytest-randomly==5.1.0",
+    "pytest-xdist==3.8.0",
 ]
 
 [build-system]
@@ -65,6 +69,7 @@ strict = true
 files = ["src", "tests"]
 
 [tool.pytest.ini_options]
+timeout = 60
 addopts = "-ra --import-mode=importlib --strict-markers"
 testpaths = ["tests"]
 pythonpath = [".", "src", "tests"]
@@ -95,3 +100,8 @@ known_first_party = ["tezfan"]
 DEP001 = [
     "tgsolver",  # shortcut: sibling checkout added to sys.path by the publishing scripts, declare it once tg-solver is a package
 ]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_untyped_calls = false
