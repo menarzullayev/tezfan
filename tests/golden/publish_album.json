@@ -1,0 +1,17 @@
+[
+  {
+    "tool": "send_album",
+    "args": {
+      "chat_id": "TezFan",
+      "file_paths": [
+        "<HOME>/.tg-solver/handwrite/tezfan/rezyume_oddiy_1.png",
+        "<HOME>/.tg-solver/handwrite/tezfan/rezyume_oddiy_2.png",
+        "<HOME>/.tg-solver/handwrite/tezfan/rezyume_yaxshi_1.png",
+        "<HOME>/.tg-solver/handwrite/tezfan/rezyume_yaxshi_2.png",
+        "<HOME>/.tg-solver/handwrite/tezfan/rezyume_pro_1.png",
+        "<HOME>/.tg-solver/handwrite/tezfan/rezyume_pro_2.png"
+      ],
+      "caption": "📄 Rezyume namunalari: Oddiy, Yaxshi va Pro! Ma'lumotlar to'qima. 25 000 so'm atrofida, darajasini tanlang 👀 Buyurtma: @menarzullayev"
+    }
+  }
+]

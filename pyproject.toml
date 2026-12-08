@@ -3,7 +3,10 @@ name = "tezfan"
 version = "0.1.0"
 description = "TezFan build tooling: banners and sample documents rendered from HTML"
 requires-python = ">=3.14,<3.15"
-dependencies = []
+dependencies = [
+    # slides.py assembles the slide images into a PDF and a contact sheet.
+    "pillow==13.0.0",
+]
 
 [dependency-groups]
 dev = [
