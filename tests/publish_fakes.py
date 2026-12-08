@@ -53,10 +53,8 @@ def install_fake_client(monkeypatch: Any) -> None:
 
 
 def sandbox(folder: Path, scripts: list[str]) -> Path:
-    """Copy the scripts, posts.md and stub images into a folder (the scripts read ROOT/out)."""
+    """Copy the scripts, posts.md and stub images into a folder the scripts treat as the root."""
     folder.mkdir(parents=True, exist_ok=True)
-    for name in scripts:
-        shutil.copy(ROOT / name, folder / name)
     shutil.copy(ROOT / "posts.md", folder / "posts.md")
     out = folder / "out"
     (out / "slayd").mkdir(parents=True)

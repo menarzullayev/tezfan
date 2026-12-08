@@ -22,7 +22,7 @@ def _text(data: bytes) -> bytes:
 
 @pytest.fixture
 def rendered(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, list[list[str]]]:
-    shutil.copy(ROOT / "slides.py", tmp_path / "slides.py")
+    monkeypatch.setenv("TEZFAN_ROOT", str(tmp_path))
     shutil.copytree(ROOT / "html", tmp_path / "html")
     calls: list[list[str]] = []
 
@@ -35,7 +35,7 @@ def rendered(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, lis
 
     monkeypatch.setattr(subprocess, "run", fake_run)
     monkeypatch.setattr("time.sleep", lambda _s: None)
-    runpy.run_path(str(tmp_path / "slides.py"), run_name="characterization")
+    runpy.run_path(str(ROOT / "src/tezfan/modules/assets/slides.py"), run_name="characterization")
     return tmp_path, calls
 
 

@@ -6,6 +6,8 @@ requires-python = ">=3.14,<3.15"
 dependencies = [
     # slides.py assembles the slide images into a PDF and a contact sheet.
     "pillow==13.0.0",
+    # Telegram Bot API framework (tg-template-py pin).
+    "aiogram==3.34.0",
 ]
 
 [dependency-groups]
@@ -36,7 +38,8 @@ select = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101"]
+# shortcut: ASYNC109 keeps the signature of aiogram's BaseSession in the fake session.
+"tests/**" = ["S101", "ASYNC109"]
 # shortcut: build.py is the legacy render script, moved to src/ with the L3 layout in PR2 where
 # these codes are fixed: long HTML lines, browser subprocess, progress prints, asserts, lambdas.
 "build.py" = [

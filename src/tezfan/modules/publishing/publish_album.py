@@ -4,10 +4,12 @@ import shutil
 import sys
 from pathlib import Path
 
-sys.path.insert(0, r"E:\telegram\bots\tg-solver")
-from tgsolver.mcp_client import McpClient
+from tezfan.infrastructure.paths import project_root
 
-OUT = Path(__file__).resolve().parent / "out"
+sys.path.insert(0, r"E:\telegram\bots\tg-solver")
+from tgsolver.mcp_client import McpClient  # type: ignore[import-not-found]  # sibling project, not installed here
+
+OUT = project_root() / "out"
 DST = Path.home() / ".tg-solver" / "handwrite" / "tezfan"
 DST.mkdir(parents=True, exist_ok=True)
 files = []

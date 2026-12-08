@@ -8,13 +8,15 @@ from pathlib import Path
 
 import pytest
 
-from publish_fakes import (
+from tests.publish_fakes import (
     RecordingClient,
     compare_or_record,
     install_fake_client,
     run_script,
     sandbox,
 )
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture
@@ -32,8 +34,11 @@ def home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     "script",
     ["publish.py", "publish_album.py", "publish_banners.py", "publish_slides.py"],
 )
-def test_publish_script_calls_are_stable(script: str, tmp_path: Path, home: Path) -> None:
+def test_publish_script_calls_are_stable(
+    script: str, tmp_path: Path, home: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     work = sandbox(tmp_path / "work", [script])
-    run_script(work / script)
+    monkeypatch.setenv("TEZFAN_ROOT", str(work))
+    run_script(ROOT / "src/tezfan/modules/publishing" / script)
     replace = {str(work): "<SANDBOX>", str(home): "<HOME>"}
     compare_or_record(script.removesuffix(".py"), RecordingClient.calls, replace)

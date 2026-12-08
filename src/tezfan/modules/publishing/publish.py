@@ -4,15 +4,24 @@ import re
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
-ROOT = Path(__file__).resolve().parent
+from tezfan.infrastructure.paths import project_root
+
+ROOT = project_root()
 sys.path.insert(0, r"E:\telegram\bots\tg-solver")
-from tgsolver.mcp_client import McpClient
+from tgsolver.mcp_client import McpClient  # type: ignore[import-not-found]  # sibling project, not installed here
 
 CH = "TezFan"
 text = (ROOT / "posts.md").read_text(encoding="utf-8")
-parts = dict(zip(*(lambda s: (s[1::2], s[2::2]))(re.split(r"^## (.+)$", text, flags=re.M))))
-clean = lambda s: s.split("### Optional")[0].strip()
+sections = re.split(r"^## (.+)$", text, flags=re.M)
+parts = dict(zip(sections[1::2], sections[2::2]))
+
+
+def clean(s: str) -> str:
+    return s.split("### Optional")[0].strip()
+
+
 about = clean(parts["Channel description"])
 samples = [x.strip() for x in clean(parts["3. Samples"]).split("\n---\n")]
 assert len(about) <= 255 and len(samples) == 2 and "Optional" not in clean(parts["5. FAQ"])
@@ -38,7 +47,7 @@ print(
 )
 
 
-def post(body):
+def post(body: Any) -> None:
     print(
         str(c.call("send_message", {"chat_id": CH, "message": body}, timeout=60))[:70],
         "|",

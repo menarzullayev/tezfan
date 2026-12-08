@@ -2,11 +2,13 @@
 
 import subprocess
 import time
-from pathlib import Path
+from typing import Any
 
 from PIL import Image, JpegImagePlugin, PdfImagePlugin  # noqa: F401  (the PDF writer needs both registered)
 
-ROOT = Path(__file__).resolve().parent
+from tezfan.infrastructure.paths import project_root
+
+ROOT = project_root()
 OUT = ROOT / "out" / "slayd"
 SRC = ROOT / "html" / "slayd"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -34,12 +36,12 @@ b.g{{color:#b87900}}
 sub,sup{{font-size:.65em}}"""
 
 
-def page(n, title, body):
+def page(n: Any, title: Any, body: Any) -> Any:
     return f"""<div class=s><div class=bar></div><h1>{title}</h1><div class=u></div>{body}
 <div class=f><span>Kimyoviy reaksiya tezligi</span><span>NAMUNA · TezFan · {n}/8</span></div></div>"""
 
 
-def card(head, text):
+def card(head: Any, text: Any) -> Any:
     return f"<div class=box style='padding:20px 24px'><div style='font-size:27px;font-weight:700;color:{NAVY};margin-bottom:6px'>{head}</div><div style='font-size:23px;line-height:1.35'>{text}</div></div>"
 
 
