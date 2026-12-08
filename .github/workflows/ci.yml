@@ -10,8 +10,13 @@ permissions:
 
 jobs:
   ci:
-    uses: menarzullayev/.github/.github/workflows/ci-python.yml@v1
+    uses: menarzullayev/.github/.github/workflows/ci-python.yml@v1.2
     with:
+      import-linter: true
+      deptry: true
+      complexity-report: true
+      # shortcut: license-allowlist is off, outside the 0008.23 list:
+      # pillow (MIT-CMU); turn on after the owner's decision.
       coverage-source: "src"
       # Tier-A documents arrive with the docs pull request.
       required-files: false
