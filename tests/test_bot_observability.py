@@ -13,7 +13,8 @@ import structlog
 from aiohttp.test_utils import TestClient, TestServer
 
 from tezfan.i18n import LOCALES, t
-from tezfan.infrastructure.observability import errors, heartbeat, logs, probes
+from tezfan.infrastructure.observability import errors, heartbeat, probes
+from tezfan.infrastructure.observability import logging as logs
 
 KEY = "test-ping-key"
 REDACT_ME = "123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef1234"

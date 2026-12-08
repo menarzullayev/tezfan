@@ -12,6 +12,8 @@ from typing import Protocol
 from aiohttp import web
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, generate_latest
 
+from tezfan.infrastructure.observability.context_aiohttp import aiohttp_log_context
+
 STALE_AFTER_S = 300.0
 WATCH_INTERVAL_S = 60.0
 HOST = "127.0.0.1"
@@ -62,7 +64,7 @@ async def _metrics(_: web.Request) -> web.Response:
 
 
 def make_app() -> web.Application:
-    app = web.Application()
+    app = web.Application(middlewares=[aiohttp_log_context])
     app.router.add_get("/health", _health)
     app.router.add_get("/ready", _ready)
     app.router.add_get("/metrics", _metrics)
