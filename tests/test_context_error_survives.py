@@ -4,16 +4,15 @@ Decision 0008.76, the same rule as docs/standards/logging.
 """
 
 import asyncio
-
-import pytest
 from datetime import UTC, datetime
 from typing import Any
 
+import pytest
 import structlog
 from aiogram import Bot, Dispatcher
 from aiogram.types import Chat, ErrorEvent, Message, Update, User
 from aiohttp import web
-from aiohttp.test_utils import TestClient, TestServer
+from aiohttp.test_utils import make_mocked_request
 
 from tezfan.infrastructure.observability.context_aiogram import HandlerLogContext, UpdateLogContext
 from tezfan.infrastructure.observability.context_aiohttp import aiohttp_log_context
@@ -62,21 +61,11 @@ async def test_aiogram_error_handler_still_sees_the_context() -> None:
 
 
 async def test_aiohttp_error_keeps_the_request_context() -> None:
-    async def boom(request: web.Request) -> web.Response:
-        raise web.HTTPInternalServerError(text="boom")
+    async def boom(request: web.Request) -> web.StreamResponse:
+        raise RuntimeError("boom")  # a raised exception, not an HTTP response
 
-    seen: dict[str, Any] = {}
-
-    async def spy(request: web.Request, handler: Any) -> web.StreamResponse:
-        try:
-            return await handler(request)
-        finally:
-            seen.update(structlog.contextvars.get_contextvars())
-
-    app = web.Application(middlewares=[aiohttp_log_context, spy])
-    app.router.add_get("/x", boom)
-    async with TestClient(TestServer(app)) as client:
-        response = await client.get("/x", headers={"X-Request-ID": "r1"})
-        assert response.status == 500
-    assert seen["request_id"] == "r1"
+    request = make_mocked_request("GET", "/x", headers={"X-Request-ID": "r1"})
+    with pytest.raises(RuntimeError, match="boom"):
+        await aiohttp_log_context(request, boom)
+    assert structlog.contextvars.get_contextvars()["request_id"] == "r1"
     structlog.contextvars.clear_contextvars()

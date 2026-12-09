@@ -1,5 +1,4 @@
-"""The heartbeat loop runs without HC_PING_KEY (decision 0008.11c); the key only decides the pings."""
-from typing import Any
+"""The heartbeat loop runs without HC_PING_KEY (0008.11c); the key only decides the pings."""
 
 import asyncio
 from typing import Any
