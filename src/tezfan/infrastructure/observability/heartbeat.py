@@ -36,12 +36,25 @@ async def _beat(
         await ping(session, key, "" if await ready() else "/fail")
 
 
+async def _evaluate(ready: Callable[[], Awaitable[bool]]) -> None:
+    """Without a key the loop still evaluates readiness each interval and sends nothing."""
+    while True:
+        await asyncio.sleep(INTERVAL)
+        await ready()
+
+
 @contextlib.asynccontextmanager
 async def heartbeat(ready: Callable[[], Awaitable[bool]]) -> AsyncIterator[None]:
-    """Run the heartbeat while the block runs. No HC_PING_KEY: monitoring off."""
-    key = os.getenv("HC_PING_KEY")
+    """Run the loop while the block runs; HC_PING_KEY only decides whether pings are sent."""
+    key = os.getenv("HC_PING_KEY") or None
     if not key:
-        yield
+        task = asyncio.create_task(_evaluate(ready))
+        try:
+            yield
+        finally:
+            task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await task
         return
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=10)) as session:
         await ping(session, key, "/start")

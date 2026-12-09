@@ -16,6 +16,7 @@ from tezfan.infrastructure.observability.context_aiohttp import aiohttp_log_cont
 
 STALE_AFTER_S = 300.0
 WATCH_INTERVAL_S = 60.0
+TELEGRAM_CALL_TIMEOUT_S = 10.0  # a hung getMe is abandoned; the watch goes on
 HOST = "127.0.0.1"
 
 _last_ok: list[float] = [0.0]
@@ -43,7 +44,8 @@ def ready(now: float | None = None) -> bool:
 async def watch_telegram(bot: _Me, interval: float = WATCH_INTERVAL_S) -> None:
     while True:
         try:
-            await bot.get_me()
+            async with asyncio.timeout(TELEGRAM_CALL_TIMEOUT_S):
+                await bot.get_me()
             mark_telegram_ok()
         except Exception:
             TELEGRAM_FAIL.inc()
