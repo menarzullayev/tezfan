@@ -19,5 +19,3 @@ jobs:
       license-allowlist: true
       coverage-source: "src"
       required-files: true
-      # No .ftl catalogues until the Fluent pull request.
-      fluent-check: false
